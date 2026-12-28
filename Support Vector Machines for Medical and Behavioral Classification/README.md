@@ -1,19 +1,21 @@
 # Support Vector Machines for Medical and Behavioral Classification
 
-Support Vector Machine classifiers applied to two tabular datasets, with a focus on preprocessing choices and the effect of feature scaling.
+Homework 3: SVM classification on two tabular datasets, and a decision tree implemented from scratch.
 
 ## What it covers
 
-- **Diabetes diagnosis (SVM)**
-  - Data preprocessing: median imputation for invalid zero-valued medical readings (robust to outliers and skewed distributions), and feature scaling
-  - Linear SVM trained both without and with scaling, comparing accuracy and confusion matrices
-  - Discussion of *why* SVMs are scale-sensitive (margins and dot products are distorted when feature magnitudes differ, e.g. glucose ~150 vs. BMI ~30)
-- **Social network ad purchase prediction** — classification on the `Social_Network_Ads.csv` dataset
-- Additional experiments on the `jeeves_tennis.csv` toy dataset
+- **Q8: Diabetes diagnosis with SVM**
+  - Replaces invalid zero values with the median and standardizes the features.
+  - Compares linear, RBF, and polynomial kernels. RBF gives the best accuracy (74.0%) and F1-score (0.58) of the three.
+  - Tunes `C` and `gamma` with 5-fold grid search, and tests an SVM on two PCA components.
+  - Handles class imbalance with class weights, which raises recall for diabetic patients from 0.51 to 0.69.
+- **Q9: Soft-margin SVM as a quadratic program.** Solves the primal problem directly with CVXPY to predict ad purchases from age and salary, and plots the decision boundary (test accuracy: 83.3%).
+- **Q10: ID3 decision tree from scratch.** Implements entropy, information gain, and splits for categorical and continuous features (test accuracy: 94.0%). It also studies the effect of label noise and tree depth on overfitting.
+- **Theory.** SVM duality, the kernel trick, RBF and cubic kernels, entropy, and the limits of greedy tree search.
 
 ## Contents
 
-- `HW3.ipynb` — main notebook with preprocessing, model training, evaluation, and written analysis
-- `HW3-810801065-paria-khalili.pdf` — exported write-up of the solution
-- `Machine Learning Basics-HW3 (1).pdf` — the assignment prompt
-- `diabetes.csv`, `Social_Network_Ads.csv`, `jeeves_tennis.csv` — datasets used across the notebook
+- `HW3.ipynb`: code, results, and discussion for Q8 to Q10
+- `HW3-810801065-paria-khalili.pdf`: written solutions to Q1 to Q7 (in Persian)
+- `Machine Learning Basics-HW3.pdf`: assignment brief
+- `diabetes.csv`, `Social_Network_Ads.csv`, `jeeves_tennis.csv`: datasets for Q8, Q9, and Q10

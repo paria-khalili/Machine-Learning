@@ -1,15 +1,20 @@
-# Final Project, Phase 1 - Problem Formulation
+# Final Project, Phase 1: Problem Formulation
 
-Phase 1 of the final project, introducing and scoping a Spoken Language Identification (SLID) system: a model that classifies an input audio signal by language rather than transcribing its content.
+Background study and data collection for spoken language identification (SLID): recognizing the language of an audio clip without transcribing it.
+
+## What it covers
+
+- **Problem definition.** SLID and its applications, how it differs from speech recognition, and closed-set vs. open-set identification.
+- **Challenges.** Similar languages, accent and speaker variability, short clips, and recording-channel effects.
+- **Data selection.** Properties of suitable speech samples and the role of listening-based quality checks. Each student contributed one-minute audiobook clips to a shared class dataset; the report discusses a German audiobook.
+- **Feature extraction.** Comparison of MFCC, FFT, log-Mel spectrogram, spectral, chroma, zero-crossing rate, LPC, and PLP features.
+- **Similarity learning.** Contrastive and triplet losses, and their use in open-set identification.
 
 ## Contents
 
-- `ML_ProjectDescription (1).pdf` — the official project brief/requirements handed out for the assignment.
-- `phase1_report_810801065.pdf` — the Phase 1 report, covering:
-  - Motivation for SLID and how it differs from ASR (speech-to-text)
-  - Real-world use cases (voice-assistant language routing, emergency call-center routing, low-resource dialect archiving)
-  - The core modeling goal: learning representations that are invariant to *how* or *where* the speech was recorded, so the model generalizes across speakers and recording conditions
+- `phase1_report_810801065.pdf`: Phase 1 report (in English)
+- `ML_ProjectDescription (1).pdf`: project brief
 
-## Relation to Phase 2
+## Next phase
 
-This phase sets up the problem and approach; the implementation (data cleaning, feature extraction, classification, clustering, and evaluation) is carried out in [Final Project Phase 2](../Final%20Project%20Phase%202).
+The models are implemented and evaluated in [Final Project, Phase 2](../Final%20Project%20Phase%202).
